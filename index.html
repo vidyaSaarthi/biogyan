@@ -531,6 +531,24 @@
         animation: pulse-red 1.5s infinite;
     }
 
+    /* 5b. RESULTS POSTERS */
+    .results-highlight { display: inline-block; margin-top: 1rem; padding: 8px 18px; border-radius: 30px; background: rgba(255, 176, 31, 0.1); border: 1px solid var(--brand-gold-glow); color: var(--brand-bulb-gold); font-weight: 700; font-size: 0.95rem; }
+    .results-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+    .results-grid .result-card { flex: 0 1 calc((100% - 4 * 1.2rem) / 5); }
+    @media (max-width: 992px) { .results-grid .result-card { flex-basis: calc((100% - 2 * 1.2rem) / 3); } }
+    .result-card { position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; background: #fff; cursor: zoom-in; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s; }
+    .result-card:hover, .result-card:focus-visible { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.6), 0 0 18px var(--brand-gold-glow); outline: none; }
+    .result-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+    .result-card .glass-caption { top: auto; bottom: 12px; left: 12px; }
+    .results-lightbox { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; padding: 3.5rem 1rem 1rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    .results-lightbox.active { opacity: 1; pointer-events: all; }
+    .results-lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+    .results-lightbox button { position: absolute; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+    .results-lightbox .lb-close { top: 12px; right: 12px; }
+    .results-lightbox .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .results-lightbox .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) { .results-grid { gap: 0.8rem; } .results-grid .result-card { flex-basis: calc((100% - 0.8rem) / 2); } .result-card .glass-caption { font-size: 0.65rem; padding: 4px 8px; bottom: 8px; left: 8px; } }
+
     /* 6. REVIEWS & TESTIMONIALS */
     .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
     .review-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05); padding: 2.5rem; border-radius: 20px; position: relative; }
@@ -1090,6 +1108,29 @@
             </div>
     </section>
 
+    <section id="results" class="section">
+        <div class="section-header">
+            <h2>Our Results, Year After Year</h2>
+            <p>From AIIMS Delhi to government medical colleges across India. Tap a poster to see it full size.</p>
+            <span class="results-highlight">🏆 Garima: NEET AIR 52 · 706/720 · MBBS, AIIMS Delhi</span>
+        </div>
+
+        <div class="results-grid">
+            <button type="button" class="result-card" data-index="0"><img src="results/results-2023-2022.webp" alt="BioGyan NEET results 2023 and 2022" loading="lazy" width="477" height="614"><span class="glass-caption">Results 2023</span></button>
+            <button type="button" class="result-card" data-index="1"><img src="results/results-2022.webp" alt="BioGyan NEET results 2022" loading="lazy" width="496" height="637"><span class="glass-caption">Results 2022</span></button>
+            <button type="button" class="result-card" data-index="2"><img src="results/results-2021.webp" alt="BioGyan NEET results 2021" loading="lazy" width="474" height="609"><span class="glass-caption">Results 2021</span></button>
+            <button type="button" class="result-card" data-index="3"><img src="results/results-2020.webp" alt="BioGyan NEET results 2020" loading="lazy" width="498" height="609"><span class="glass-caption">Results 2020</span></button>
+            <button type="button" class="result-card" data-index="4"><img src="results/results-2019-2018.webp" alt="BioGyan NEET results 2019 and 2018" loading="lazy" width="489" height="609"><span class="glass-caption">Results 2019 &amp; 2018</span></button>
+        </div>
+    </section>
+
+    <div id="resultsLightbox" class="results-lightbox" role="dialog" aria-modal="true" aria-label="Results poster">
+        <button type="button" class="lb-close" aria-label="Close">✕</button>
+        <button type="button" class="lb-prev" aria-label="Previous">‹</button>
+        <img id="resultsLightboxImg" src="" alt="">
+        <button type="button" class="lb-next" aria-label="Next">›</button>
+    </div>
+
     <section class="section">
         <div class="section-header">
             <h2>Trusted by Aspirants & Parents</h2>
@@ -1375,6 +1416,43 @@
             closeWaModal();
             this.reset();
         });
+    </script>
+    <script>
+        // Results poster lightbox
+        (function () {
+            const cards = Array.from(document.querySelectorAll('.result-card'));
+            const box = document.getElementById('resultsLightbox');
+            const img = document.getElementById('resultsLightboxImg');
+            if (!cards.length || !box) return;
+            let current = 0;
+            function show(i) {
+                current = (i + cards.length) % cards.length;
+                const src = cards[current].querySelector('img');
+                img.src = src.getAttribute('src');
+                img.alt = src.alt;
+            }
+            function open(i) { show(i); box.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function close() { box.classList.remove('active'); document.body.style.overflow = ''; }
+            cards.forEach((c, i) => c.addEventListener('click', () => open(i)));
+            box.querySelector('.lb-close').addEventListener('click', close);
+            box.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
+            box.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(current + 1); });
+            box.addEventListener('click', e => { if (e.target === box) close(); });
+            document.addEventListener('keydown', e => {
+                if (!box.classList.contains('active')) return;
+                if (e.key === 'Escape') close();
+                if (e.key === 'ArrowLeft') show(current - 1);
+                if (e.key === 'ArrowRight') show(current + 1);
+            });
+            let startX = null;
+            box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchend', e => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+                startX = null;
+            });
+        })();
     </script>
 </body>
 </html>
