@@ -4,6 +4,10 @@ Landing page for Dr. V.S. Raghuvanshi's BioGyan Classes (NEET / Board Biology).
 
 ## Deployment
 
-Hosted on Hostinger. The `master` branch auto-deploys to `public_html`
-via Hostinger's GitHub integration: every push to `master` goes live
-within seconds. No build step: `index.html` and the images are served as-is.
+Every push to `master` runs `.github/workflows/deploy.yml`, which uploads the
+site to Hostinger (`public_html` of raghuvanshivs.com) over FTP. Only changed
+files are uploaded. Progress is visible in the repo's **Actions** tab.
+
+Required repo secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
+(an hPanel FTP account whose directory is `public_html`).
+`main.py`, `README.md` and `.github/` are not uploaded.
