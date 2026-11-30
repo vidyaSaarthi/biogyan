@@ -1,0 +1,25 @@
+# Deployed from GitHub (vidyaSaarthi/biogyan) - see README.md
+
+# Don't let Hostinger's LiteSpeed page cache serve stale pages after a deploy
+<IfModule LiteSpeed>
+    CacheLookup off
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Pages: browsers/CDN must re-check on every visit, so deploys show instantly
+    <FilesMatch "\.(html?)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    # Images: cache for 1 day
+    <FilesMatch "\.(jpe?g|png|webp|gif|svg|ico)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>
+
+# Block repo/dev files left in public_html by the old Git integration
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.github
+RedirectMatch 404 /\.ftp-deploy-sync-state\.json$
+<FilesMatch "^(main\.py|README\.md)$">
+    Require all denied
+</FilesMatch>
