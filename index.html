@@ -1116,11 +1116,11 @@
         </div>
 
         <div class="results-grid">
-            <button type="button" class="result-card" data-index="0"><img src="results/results-2023-2022.webp" alt="BioGyan NEET results 2023 and 2022" loading="lazy" width="477" height="614"><span class="glass-caption">Results 2023</span></button>
-            <button type="button" class="result-card" data-index="1"><img src="results/results-2022.webp" alt="BioGyan NEET results 2022" loading="lazy" width="496" height="637"><span class="glass-caption">Results 2022</span></button>
-            <button type="button" class="result-card" data-index="2"><img src="results/results-2021.webp" alt="BioGyan NEET results 2021" loading="lazy" width="474" height="609"><span class="glass-caption">Results 2021</span></button>
-            <button type="button" class="result-card" data-index="3"><img src="results/results-2020.webp" alt="BioGyan NEET results 2020" loading="lazy" width="498" height="609"><span class="glass-caption">Results 2020</span></button>
-            <button type="button" class="result-card" data-index="4"><img src="results/results-2019-2018.webp" alt="BioGyan NEET results 2019 and 2018" loading="lazy" width="489" height="609"><span class="glass-caption">Results 2018-19</span></button>
+            <button type="button" class="result-card" data-index="0"><img src="results/thumbs/results-2023-2022.webp" data-full="results/results-2023-2022.webp?v=2" alt="BioGyan NEET results 2023 and 2022" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2023</span></button>
+            <button type="button" class="result-card" data-index="1"><img src="results/thumbs/results-2022.webp" data-full="results/results-2022.webp?v=2" alt="BioGyan NEET results 2022" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2022</span></button>
+            <button type="button" class="result-card" data-index="2"><img src="results/thumbs/results-2021.webp" data-full="results/results-2021.webp?v=2" alt="BioGyan NEET results 2021" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2021</span></button>
+            <button type="button" class="result-card" data-index="3"><img src="results/thumbs/results-2020.webp" data-full="results/results-2020.webp?v=2" alt="BioGyan NEET results 2020" loading="lazy" width="600" height="742"><span class="glass-caption">Results 2020</span></button>
+            <button type="button" class="result-card" data-index="4"><img src="results/thumbs/results-2019-2018.webp" data-full="results/results-2019-2018.webp?v=2" alt="BioGyan NEET results 2019 and 2018" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2018-19</span></button>
         </div>
     </section>
 
@@ -1428,7 +1428,7 @@
             function show(i) {
                 current = (i + cards.length) % cards.length;
                 const src = cards[current].querySelector('img');
-                img.src = src.getAttribute('src');
+                img.src = src.dataset.full || src.getAttribute('src');
                 img.alt = src.alt;
             }
             function open(i) { show(i); box.classList.add('active'); document.body.style.overflow = 'hidden'; }
