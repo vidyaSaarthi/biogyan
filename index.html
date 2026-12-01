@@ -532,10 +532,6 @@
     }
 
     /* 5b. STUDENT RESULTS */
-    .sr-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: -2rem auto 2.5rem; }
-    .sr-stats div { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 0.9rem 1.6rem; text-align: center; min-width: 170px; }
-    .sr-stats strong { display: block; font-size: 1.6rem; color: var(--brand-bulb-gold); line-height: 1.2; }
-    .sr-stats span { font-size: 0.8rem; color: var(--brand-text-base); }
     .sr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
     @media (max-width: 992px) { .sr-grid { grid-template-columns: repeat(3, 1fr); } }
     .sr-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s; }
@@ -555,10 +551,6 @@
     .sr-more { background: transparent; color: var(--brand-bulb-gold); border: 1px solid var(--brand-gold-glow); border-radius: 30px; padding: 10px 26px; font-weight: 700; cursor: pointer; }
     .sr-more:hover { background: rgba(255,176,31,0.1); }
     @media (max-width: 600px) {
-        .sr-stats { margin-top: -1rem; gap: 0.5rem; }
-        .sr-stats div { min-width: 0; flex: 1 1 30%; padding: 0.7rem 0.4rem; }
-        .sr-stats strong { font-size: 1.15rem; }
-        .sr-stats span { font-size: 0.68rem; }
         .sr-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
         .sr-info { padding: 0.6rem 0.65rem 0.8rem; }
         .sr-info h4 { font-size: 0.92rem; }
@@ -1130,11 +1122,6 @@
             <p>Every face here is a BioGyan student now studying MBBS: from AIIMS Delhi to government medical colleges across India.</p>
         </div>
 
-        <div class="sr-stats">
-            <div><strong>52</strong><span>MBBS selections</span></div>
-            <div><strong>AIR 52</strong><span>Garima, AIIMS Delhi</span></div>
-            <div><strong>706/720</strong><span>Top NEET score</span></div>
-        </div>
 
 
         <div class="sr-grid" id="srGrid">
