@@ -531,23 +531,48 @@
         animation: pulse-red 1.5s infinite;
     }
 
-    /* 5b. RESULTS POSTERS */
-    .results-highlight { display: inline-block; margin-top: 1rem; padding: 8px 18px; border-radius: 30px; background: rgba(255, 176, 31, 0.1); border: 1px solid var(--brand-gold-glow); color: var(--brand-bulb-gold); font-weight: 700; font-size: 0.95rem; }
-    .results-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
-    .results-grid .result-card { flex: 0 1 calc((100% - 4 * 1.2rem) / 5); }
-    @media (max-width: 992px) { .results-grid .result-card { flex-basis: calc((100% - 2 * 1.2rem) / 3); } }
-    .result-card { position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; background: #fff; cursor: zoom-in; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s; }
-    .result-card:hover, .result-card:focus-visible { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.6), 0 0 18px var(--brand-gold-glow); outline: none; }
-    .result-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
-    .result-card .glass-caption { top: auto; bottom: 12px; left: 12px; white-space: nowrap; }
-    .results-lightbox { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; padding: 3.5rem 1rem 1rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-    .results-lightbox.active { opacity: 1; pointer-events: all; }
-    .results-lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
-    .results-lightbox button { position: absolute; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
-    .results-lightbox .lb-close { top: 12px; right: 12px; }
-    .results-lightbox .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
-    .results-lightbox .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
-    @media (max-width: 600px) { .results-grid { gap: 0.8rem; } .results-grid .result-card { flex-basis: calc((100% - 0.8rem) / 2); } .result-card .glass-caption { font-size: 0.65rem; padding: 4px 8px; bottom: 8px; left: 8px; } }
+    /* 5b. STUDENT RESULTS */
+    .sr-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: -2rem auto 2.5rem; }
+    .sr-stats div { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 0.9rem 1.6rem; text-align: center; min-width: 170px; }
+    .sr-stats strong { display: block; font-size: 1.6rem; color: var(--brand-bulb-gold); line-height: 1.2; }
+    .sr-stats span { font-size: 0.8rem; color: var(--brand-text-base); }
+    .sr-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+    .sr-tab { background: transparent; color: var(--brand-text-base); border: 1px solid rgba(255,255,255,0.15); border-radius: 30px; padding: 7px 18px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+    .sr-tab span { opacity: 0.6; font-weight: 500; margin-left: 2px; }
+    .sr-tab:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
+    .sr-tab.active { background: var(--brand-bulb-gold); border-color: var(--brand-bulb-gold); color: #0a0e14; }
+    .sr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
+    @media (max-width: 992px) { .sr-grid { grid-template-columns: repeat(3, 1fr); } }
+    .sr-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s; }
+    .sr-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.55), 0 0 14px var(--brand-gold-glow); }
+    .sr-card.featured { border: 1px solid var(--brand-bulb-gold); box-shadow: 0 0 22px var(--brand-gold-glow); }
+    .sr-card.is-hidden { display: none; }
+    .sr-photo { position: relative; aspect-ratio: 4 / 5; background: #f4f1ec; }
+    .sr-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .sr-year { position: absolute; top: 8px; left: 8px; background: rgba(10,14,20,0.82); color: #fff; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 6px; }
+    .sr-info { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .sr-info h4 { color: #fff; font-size: 1rem; line-height: 1.25; }
+    .sr-college { color: var(--brand-text-base); font-size: 0.8rem; line-height: 1.35; }
+    .sr-college strong { color: var(--brand-leaf-green); }
+    .sr-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.25rem; }
+    .sr-badge { background: rgba(255,176,31,0.12); color: var(--brand-bulb-gold); border: 1px solid rgba(255,176,31,0.35); font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; }
+    .sr-badge.rank { background: var(--brand-bulb-gold); color: #0a0e14; }
+    .sr-more-wrap { text-align: center; margin-top: 2rem; }
+    .sr-more { background: transparent; color: var(--brand-bulb-gold); border: 1px solid var(--brand-gold-glow); border-radius: 30px; padding: 10px 26px; font-weight: 700; cursor: pointer; }
+    .sr-more:hover { background: rgba(255,176,31,0.1); }
+    @media (max-width: 600px) {
+        .sr-stats { margin-top: -1rem; gap: 0.5rem; }
+        .sr-stats div { min-width: 0; flex: 1 1 30%; padding: 0.7rem 0.4rem; }
+        .sr-stats strong { font-size: 1.15rem; }
+        .sr-stats span { font-size: 0.68rem; }
+        .sr-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -5% 1.5rem; padding: 0 5% 4px; scrollbar-width: none; }
+        .sr-tabs::-webkit-scrollbar { display: none; }
+        .sr-tab { flex: 0 0 auto; padding: 6px 14px; font-size: 0.85rem; }
+        .sr-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+        .sr-info { padding: 0.6rem 0.65rem 0.8rem; }
+        .sr-info h4 { font-size: 0.92rem; }
+        .sr-college { font-size: 0.74rem; }
+    }
 
     /* 6. REVIEWS & TESTIMONIALS */
     .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
@@ -1111,25 +1136,446 @@
     <section id="results" class="section">
         <div class="section-header">
             <h2>Our Results, Year After Year</h2>
-            <p>From AIIMS Delhi to government medical colleges across India. Tap a poster to see it full size.</p>
-            <span class="results-highlight">🏆 Garima: NEET AIR 52 · 706/720 · MBBS, AIIMS Delhi</span>
+            <p>Every face here is a BioGyan student now studying MBBS: from AIIMS Delhi to government medical colleges across India.</p>
         </div>
 
-        <div class="results-grid">
-            <button type="button" class="result-card" data-index="0"><img src="results/thumbs/results-2023-2022.webp" data-full="results/results-2023-2022.webp?v=2" alt="BioGyan NEET results 2023 and 2022" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2023</span></button>
-            <button type="button" class="result-card" data-index="1"><img src="results/thumbs/results-2022.webp" data-full="results/results-2022.webp?v=2" alt="BioGyan NEET results 2022" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2022</span></button>
-            <button type="button" class="result-card" data-index="2"><img src="results/thumbs/results-2021.webp" data-full="results/results-2021.webp?v=2" alt="BioGyan NEET results 2021" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2021</span></button>
-            <button type="button" class="result-card" data-index="3"><img src="results/thumbs/results-2020.webp" data-full="results/results-2020.webp?v=2" alt="BioGyan NEET results 2020" loading="lazy" width="600" height="742"><span class="glass-caption">Results 2020</span></button>
-            <button type="button" class="result-card" data-index="4"><img src="results/thumbs/results-2019-2018.webp" data-full="results/results-2019-2018.webp?v=2" alt="BioGyan NEET results 2019 and 2018" loading="lazy" width="600" height="776"><span class="glass-caption">Results 2018-19</span></button>
+        <div class="sr-stats">
+            <div><strong>52</strong><span>MBBS selections</span></div>
+            <div><strong>AIR 52</strong><span>Garima, AIIMS Delhi</span></div>
+            <div><strong>706/720</strong><span>Top NEET score</span></div>
         </div>
+
+        <div class="sr-tabs" role="tablist" aria-label="Filter results by year">
+            <button type="button" class="sr-tab active" data-year="all">All <span>52</span></button>
+            <button type="button" class="sr-tab" data-year="2023">2023 <span>3</span></button>
+            <button type="button" class="sr-tab" data-year="2022">2022 <span>9</span></button>
+            <button type="button" class="sr-tab" data-year="2021">2021 <span>7</span></button>
+            <button type="button" class="sr-tab" data-year="2020">2020 <span>15</span></button>
+            <button type="button" class="sr-tab" data-year="2019">2019 <span>8</span></button>
+            <button type="button" class="sr-tab" data-year="2018">2018 <span>10</span></button>
+        </div>
+
+        <div class="sr-grid" id="srGrid">
+            <article class="sr-card featured" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-garima.webp" alt="Garima, NEET 2021, MBBS at AIIMS, Delhi" loading="lazy" width="280" height="327"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Garima</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · AIIMS, Delhi</p>
+                    <div class="sr-badges"><span class="sr-badge rank">NEET AIR 52</span><span class="sr-badge">706/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2023">
+                <div class="sr-photo"><img src="results/students/2023-sumedha.webp" alt="Sumedha, NEET 2023, MBBS at ESI, Faridabad" loading="lazy" width="280" height="384"><span class="sr-year">NEET 2023</span></div>
+                <div class="sr-info">
+                    <h4>Sumedha</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · ESI, Faridabad</p>
+                    <div class="sr-badges"><span class="sr-badge">649/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2023">
+                <div class="sr-photo"><img src="results/students/2023-mehak-kalwana.webp" alt="Mehak Kalwana, NEET 2023, MBBS at GMC, Karnal" loading="lazy" width="280" height="379"><span class="sr-year">NEET 2023</span></div>
+                <div class="sr-info">
+                    <h4>Mehak Kalwana</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Karnal</p>
+                    <div class="sr-badges"><span class="sr-badge">645/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2023">
+                <div class="sr-photo"><img src="results/students/2023-aditya.webp" alt="Aditya, NEET 2023, MBBS at GMC" loading="lazy" width="280" height="384"><span class="sr-year">NEET 2023</span></div>
+                <div class="sr-info">
+                    <h4>Aditya</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC</p>
+                    <div class="sr-badges"><span class="sr-badge">635/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-nishtha.webp" alt="Nishtha, NEET 2022, MBBS at IMS-BHU, Varanasi" loading="lazy" width="280" height="381"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Nishtha</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · IMS-BHU, Varanasi</p>
+                    <div class="sr-badges"><span class="sr-badge">690/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-twinkle.webp" alt="Twinkle, NEET 2022, MBBS at IGMC, Shimla" loading="lazy" width="280" height="385"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Twinkle</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · IGMC, Shimla</p>
+                    <div class="sr-badges"><span class="sr-badge">675/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-nimish.webp" alt="Nimish, NEET 2022, MBBS at VMMC, New Delhi" loading="lazy" width="280" height="384"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Nimish</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · VMMC, New Delhi</p>
+                    <div class="sr-badges"><span class="sr-badge">675/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-namita.webp" alt="Namita, NEET 2022, MBBS at AIIMS, Bathinda" loading="lazy" width="280" height="381"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Namita</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · AIIMS, Bathinda</p>
+                    <div class="sr-badges"><span class="sr-badge">670/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-parth.webp" alt="Parth, NEET 2022, MBBS at RMLIMS, New Delhi" loading="lazy" width="280" height="385"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Parth</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · RMLIMS, New Delhi</p>
+                    <div class="sr-badges"><span class="sr-badge">670/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-jiya.webp" alt="Jiya, NEET 2022, MBBS at AIIMS, Jammu" loading="lazy" width="280" height="384"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Jiya</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · AIIMS, Jammu</p>
+                    <div class="sr-badges"><span class="sr-badge">655/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-harsh.webp" alt="Harsh, NEET 2022, MBBS at GMC, Solapur" loading="lazy" width="280" height="382"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Harsh</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Solapur</p>
+                    <div class="sr-badges"><span class="sr-badge">626/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-devansh.webp" alt="Devansh, NEET 2022, MBBS at AFMC, Pune" loading="lazy" width="280" height="381"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Devansh</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · AFMC, Pune</p>
+                    <div class="sr-badges"><span class="sr-badge">621/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2022">
+                <div class="sr-photo"><img src="results/students/2022-deepanshu.webp" alt="Deepanshu, NEET 2022, MBBS at GMC, Kurnool" loading="lazy" width="280" height="380"><span class="sr-year">NEET 2022</span></div>
+                <div class="sr-info">
+                    <h4>Deepanshu</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Kurnool</p>
+                    <div class="sr-badges"><span class="sr-badge">602/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-vaibhav.webp" alt="Vaibhav, NEET 2021, MBBS at IMS-BHU, Varanasi" loading="lazy" width="280" height="380"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Vaibhav</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · IMS-BHU, Varanasi</p>
+                    <div class="sr-badges"><span class="sr-badge">680/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-lakshay.webp" alt="Lakshay, NEET 2021, MBBS at AIIMS, Bathinda" loading="lazy" width="280" height="378"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Lakshay</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · AIIMS, Bathinda</p>
+                    <div class="sr-badges"><span class="sr-badge">660/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-archit.webp" alt="Archit, NEET 2021, MBBS at GMC, Faridabad" loading="lazy" width="280" height="380"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Archit</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Faridabad</p>
+                    <div class="sr-badges"><span class="sr-badge">640/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-aryan.webp" alt="Aryan, NEET 2021, MBBS at BSA GMC, Delhi" loading="lazy" width="280" height="381"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Aryan</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · BSA GMC, Delhi</p>
+                    <div class="sr-badges"><span class="sr-badge">635/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-dishank.webp" alt="Dishank, NEET 2021, MBBS at AIIMS, Madurai" loading="lazy" width="280" height="379"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Dishank</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · AIIMS, Madurai</p>
+                    <div class="sr-badges"><span class="sr-badge">625/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2021">
+                <div class="sr-photo"><img src="results/students/2021-ansh.webp" alt="Ansh, NEET 2021, MBBS at GMC, Mewat" loading="lazy" width="280" height="381"><span class="sr-year">NEET 2021</span></div>
+                <div class="sr-info">
+                    <h4>Ansh</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Mewat</p>
+                    <div class="sr-badges"><span class="sr-badge">611/720</span></div>
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-jhanvi.webp" alt="Jhanvi, NEET 2020, MBBS at IGMC, Shimla" loading="lazy" width="280" height="340"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Jhanvi</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · IGMC, Shimla</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-shreya.webp" alt="Shreya, NEET 2020, MBBS at GMC, Sonipat" loading="lazy" width="280" height="343"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Shreya</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Sonipat</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-abhedya.webp" alt="Abhedya, NEET 2020, MBBS at MAMC, New Delhi" loading="lazy" width="280" height="342"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Abhedya</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · MAMC, New Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-aashish.webp" alt="Aashish, NEET 2020, MBBS at GMC, Mewat" loading="lazy" width="280" height="342"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Aashish</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Mewat</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-rohit.webp" alt="Rohit, NEET 2020, MBBS at GMC, Shahdol (M.P.)" loading="lazy" width="280" height="342"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Rohit</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Shahdol (M.P.)</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-aastha.webp" alt="Aastha, NEET 2020, MBBS at LHMC, New Delhi" loading="lazy" width="280" height="342"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Aastha</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · LHMC, New Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-vanita.webp" alt="Vanita, NEET 2020, MBBS at MAMC, Agroha" loading="lazy" width="280" height="345"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Vanita</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · MAMC, Agroha</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-preeti.webp" alt="Preeti, NEET 2020, MBBS at ESI, Faridabad" loading="lazy" width="280" height="344"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Preeti</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · ESI, Faridabad</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-ritika-chauhan.webp" alt="Ritika Chauhan, NEET 2020, MBBS at GMC, Chhattisgarh" loading="lazy" width="280" height="344"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Ritika Chauhan</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Chhattisgarh</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-akshra.webp" alt="Akshra, NEET 2020, MBBS at IMHS, Dehradun" loading="lazy" width="280" height="344"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Akshra</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · IMHS, Dehradun</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-surya-pratap.webp" alt="Surya Pratap, NEET 2020, MBBS at Aadesh Medical College" loading="lazy" width="280" height="345"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Surya Pratap</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · Aadesh Medical College</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-revant.webp" alt="Revant, NEET 2020, MBBS at SGT, Gurugram" loading="lazy" width="280" height="344"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Revant</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · SGT, Gurugram</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-siddharth.webp" alt="Siddharth, NEET 2020, MBBS at RMRIH, Bareilly" loading="lazy" width="280" height="343"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Siddharth</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · RMRIH, Bareilly</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-utsav.webp" alt="Utsav, NEET 2020, MBBS at GMC, Jabalpur (M.P.)" loading="lazy" width="280" height="343"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Utsav</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Jabalpur (M.P.)</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2020">
+                <div class="sr-photo"><img src="results/students/2020-lavish-saini.webp" alt="Lavish Saini, NEET 2020, MBBS at MAMC, New Delhi" loading="lazy" width="280" height="343"><span class="sr-year">NEET 2020</span></div>
+                <div class="sr-info">
+                    <h4>Lavish Saini</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · MAMC, New Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-isha.webp" alt="Isha, NEET 2019, MBBS at GMC, Karnal" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Isha</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Karnal</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-aman.webp" alt="Aman, NEET 2019, MBBS at GMC, Mewat" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Aman</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Mewat</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-ishika.webp" alt="Ishika, NEET 2019, MBBS at GMC, Sonipat" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Ishika</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Sonipat</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-parul.webp" alt="Parul, NEET 2019, MBBS at TMC, Tripura" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Parul</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · TMC, Tripura</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-arzoo.webp" alt="Arzoo, NEET 2019, MBBS at MAMC, Agroha" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Arzoo</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · MAMC, Agroha</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-deepali.webp" alt="Deepali, NEET 2019, MBBS at GMC, Sonipat" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Deepali</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Sonipat</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-vrinda.webp" alt="Vrinda, NEET 2019, MBBS at KMC, Manipal" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Vrinda</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · KMC, Manipal</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2019">
+                <div class="sr-photo"><img src="results/students/2019-harsh.webp" alt="Harsh, NEET 2019, MBBS at GMC, Mewat" loading="lazy" width="280" height="280"><span class="sr-year">NEET 2019</span></div>
+                <div class="sr-info">
+                    <h4>Harsh</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Mewat</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-megha.webp" alt="Megha, NEET 2018, MBBS at GMC, Chandigarh" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Megha</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Chandigarh</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-birju.webp" alt="Birju, NEET 2018, MBBS at Dr. Susheela Tiwari GMC, Haldwani" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Birju</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · Dr. Susheela Tiwari GMC, Haldwani</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-aviral.webp" alt="Aviral, NEET 2018, MBBS at PGIMS, Rohtak" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Aviral</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · PGIMS, Rohtak</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-tanu.webp" alt="Tanu, NEET 2018, MBBS at Dr. BSA Medical College, Delhi" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Tanu</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · Dr. BSA Medical College, Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-neetika.webp" alt="Neetika, NEET 2018, MBBS at LHMC, Delhi" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Neetika</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · LHMC, Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-humesh.webp" alt="Humesh, NEET 2018, MBBS at GMC, Amritsar" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Humesh</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · GMC, Amritsar</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-jasleen.webp" alt="Jasleen, NEET 2018, MBBS at MAMC, Delhi" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Jasleen</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · MAMC, Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-mohit.webp" alt="Mohit, NEET 2018, MBBS at Dr. BSA Medical College, Delhi" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Mohit</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · Dr. BSA Medical College, Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-vivek.webp" alt="Vivek, NEET 2018, MBBS at VMMC, Delhi" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Vivek</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · VMMC, Delhi</p>
+                    
+                </div>
+            </article>
+            <article class="sr-card" data-year="2018">
+                <div class="sr-photo"><img src="results/students/2018-varneet.webp" alt="Varneet, NEET 2018, MBBS at Agartala GMC, Tripura" loading="lazy" width="280" height="338"><span class="sr-year">NEET 2018</span></div>
+                <div class="sr-info">
+                    <h4>Varneet</h4>
+                    <p class="sr-college"><strong>MBBS</strong> · Agartala GMC, Tripura</p>
+                    
+                </div>
+            </article>
+        </div>
+
+        <div class="sr-more-wrap"><button type="button" class="sr-more" id="srMore">Show all 52 results ↓</button></div>
     </section>
-
-    <div id="resultsLightbox" class="results-lightbox" role="dialog" aria-modal="true" aria-label="Results poster">
-        <button type="button" class="lb-close" aria-label="Close">✕</button>
-        <button type="button" class="lb-prev" aria-label="Previous">‹</button>
-        <img id="resultsLightboxImg" src="" alt="">
-        <button type="button" class="lb-next" aria-label="Next">›</button>
-    </div>
 
     <section class="section">
         <div class="section-header">
@@ -1418,40 +1864,32 @@
         });
     </script>
     <script>
-        // Results poster lightbox
+        // Student results: year filter + "show all"
         (function () {
-            const cards = Array.from(document.querySelectorAll('.result-card'));
-            const box = document.getElementById('resultsLightbox');
-            const img = document.getElementById('resultsLightboxImg');
-            if (!cards.length || !box) return;
-            let current = 0;
-            function show(i) {
-                current = (i + cards.length) % cards.length;
-                const src = cards[current].querySelector('img');
-                img.src = src.dataset.full || src.getAttribute('src');
-                img.alt = src.alt;
+            const grid = document.getElementById('srGrid');
+            if (!grid) return;
+            const cards = Array.from(grid.querySelectorAll('.sr-card'));
+            const tabs = Array.from(document.querySelectorAll('.sr-tab'));
+            const more = document.getElementById('srMore');
+            const LIMIT = 10;
+            let year = 'all', expanded = false;
+            function render() {
+                let shown = 0;
+                cards.forEach(c => {
+                    const match = year === 'all' || c.dataset.year === year;
+                    const visible = match && (year !== 'all' || expanded || shown < LIMIT);
+                    if (visible) shown++;
+                    c.classList.toggle('is-hidden', !visible);
+                });
+                more.parentElement.style.display = (year === 'all' && !expanded && cards.length > LIMIT) ? '' : 'none';
             }
-            function open(i) { show(i); box.classList.add('active'); document.body.style.overflow = 'hidden'; }
-            function close() { box.classList.remove('active'); document.body.style.overflow = ''; }
-            cards.forEach((c, i) => c.addEventListener('click', () => open(i)));
-            box.querySelector('.lb-close').addEventListener('click', close);
-            box.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
-            box.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(current + 1); });
-            box.addEventListener('click', e => { if (e.target === box) close(); });
-            document.addEventListener('keydown', e => {
-                if (!box.classList.contains('active')) return;
-                if (e.key === 'Escape') close();
-                if (e.key === 'ArrowLeft') show(current - 1);
-                if (e.key === 'ArrowRight') show(current + 1);
-            });
-            let startX = null;
-            box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-            box.addEventListener('touchend', e => {
-                if (startX === null) return;
-                const dx = e.changedTouches[0].clientX - startX;
-                if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-                startX = null;
-            });
+            tabs.forEach(t => t.addEventListener('click', () => {
+                tabs.forEach(x => x.classList.toggle('active', x === t));
+                year = t.dataset.year;
+                render();
+            }));
+            more.addEventListener('click', () => { expanded = true; render(); });
+            render();
         })();
     </script>
 </body>
