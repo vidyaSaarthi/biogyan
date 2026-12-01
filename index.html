@@ -537,7 +537,6 @@
     .sr-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s; }
     .sr-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.55), 0 0 14px var(--brand-gold-glow); }
     .sr-card.featured { border: 1px solid var(--brand-bulb-gold); box-shadow: 0 0 22px var(--brand-gold-glow); }
-    .sr-card.is-hidden { display: none; }
     .sr-photo { position: relative; aspect-ratio: 4 / 5; background: #f4f1ec; }
     .sr-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .sr-info { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
@@ -547,9 +546,6 @@
     .sr-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.25rem; }
     .sr-badge { background: rgba(255,176,31,0.12); color: var(--brand-bulb-gold); border: 1px solid rgba(255,176,31,0.35); font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; }
     .sr-badge.rank { background: var(--brand-bulb-gold); color: #0a0e14; }
-    .sr-more-wrap { text-align: center; margin-top: 2rem; }
-    .sr-more { background: transparent; color: var(--brand-bulb-gold); border: 1px solid var(--brand-gold-glow); border-radius: 30px; padding: 10px 26px; font-weight: 700; cursor: pointer; }
-    .sr-more:hover { background: rgba(255,176,31,0.1); }
     @media (max-width: 600px) {
         .sr-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
         .sr-info { padding: 0.6rem 0.65rem 0.8rem; }
@@ -1543,7 +1539,6 @@
             </article>
         </div>
 
-        <div class="sr-more-wrap"><button type="button" class="sr-more" id="srMore">Show all 52 results ↓</button></div>
     </section>
 
     <section class="section">
@@ -1831,22 +1826,6 @@
             closeWaModal();
             this.reset();
         });
-    </script>
-    <script>
-        // Student results: "show all"
-        (function () {
-            const grid = document.getElementById('srGrid');
-            const more = document.getElementById('srMore');
-            if (!grid || !more) return;
-            const cards = Array.from(grid.querySelectorAll('.sr-card'));
-            const LIMIT = 10;
-            cards.forEach((c, i) => c.classList.toggle('is-hidden', i >= LIMIT));
-            if (cards.length <= LIMIT) more.parentElement.style.display = 'none';
-            more.addEventListener('click', () => {
-                cards.forEach(c => c.classList.remove('is-hidden'));
-                more.parentElement.style.display = 'none';
-            });
-        })();
     </script>
 </body>
 </html>
